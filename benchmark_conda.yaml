@@ -263,7 +263,8 @@ stages:
         name: "scDblFinder doublet detection"
         software_environment: r_doublets
         repository:
-          url: https://github.com/omni-scrna/doublets-r
-          commit: main
+          # temporary: fork with fix/zero-count-cells until the PR to omni-scrna/doublets-r is merged
+          url: https://github.com/pauline-busch/doublets-r
+          commit: fix/zero-count-cells
 
 
