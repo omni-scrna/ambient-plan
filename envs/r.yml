@@ -21,3 +21,5 @@ dependencies:
   - r-data.table
   - r-matrix
   - r-jsonlite
+  - r-rentrez
+  - r-janitor
