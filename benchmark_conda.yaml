@@ -167,7 +167,7 @@ stages:
         software_environment: py_vireo
         repository:
           url: https://github.com/omni-scrna/demultiplexing
-          commit: b698a95
+          commit: a7990c8
           entrypoint: demultiplex_mixed_genotype
         parameters:
           - genotype_mode: known
