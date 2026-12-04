@@ -1,0 +1,21 @@
+# Snakemake profile for ETH Euler (Slurm). Used via omnibenchmark:
+#   ob run benchmark_conda.yaml -- --profile profiles/euler
+# Needs snakemake-executor-plugin-slurm in the env where `ob` runs.
+# Every rule becomes one sbatch job; the `ob` process itself only submits
+# and watches jobs, so run it inside tmux (or as its own long sbatch job).
+executor: slurm
+jobs: 50                    # max jobs in the queue at once
+latency-wait: 120           # shared file system: wait for outputs to appear
+retries: 1                  # resubmit a failed job once
+rerun-incomplete: true
+keep-going: true            # independent jobs go on if one fails
+printshellcmds: true
+software-deployment-method: conda
+conda-frontend: conda
+
+default-resources:
+  # slurm_account: "es_<group>"   # set if your group's shareholder account isn't your default
+  runtime: 240                     # minutes
+  mem_mb: 16000
+  cpus_per_task: 2                 # the generated rules ask for cores=2
+  tmpdir: "/tmp"

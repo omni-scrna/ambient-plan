@@ -31,6 +31,12 @@ software_environments:
   cellclear:
     name: CellClear (pip-only, own pinned env)
     conda: envs/cellclear.yml
+  py_vireo:
+    name: Python genotype demultiplexing (vireo)
+    conda: envs/py_vireo.yml
+  py_metrics:
+    name: Python ambient metrics
+    conda: envs/py_metrics.yml
 
 stages:
   - id: DATA_RAW
@@ -94,7 +100,20 @@ stages:
             sample_var: sample_id
             labels_var: null
             tenx_assay: polyA
-            
+      - id: d_mixed_genotype
+        name: "Mixed mouse strain dataset (Janssen et al. 2023)"
+        provides: {multiplexing: mixed_genotype}
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/ambient-data-download
+          commit: 5c54067
+        parameters:
+          - dataset_name: janssen_kidney_2023
+            batch_var: pool_id
+            sample_var: sample_id
+            labels_var: null
+            tenx_assay: polyA
+
   - id: CELLCALL
     inputs:
       - rawdata_h5ad
@@ -142,6 +161,16 @@ stages:
           url: https://github.com/omni-scrna/demultiplexing
           commit: 51bfdf4
           entrypoint: demultiplex_flex
+      - id: dm_mixed_genotype
+        name: "Genotype demultiplexing (vireo)"
+        requires: {multiplexing: mixed_genotype}
+        software_environment: py_vireo
+        repository:
+          url: https://github.com/omni-scrna/demultiplexing
+          commit: b698a95
+          entrypoint: demultiplex_mixed_genotype
+        parameters:
+          - genotype_mode: known
       - id: no_demux
         name: "Passthrough for nonmultiplexed samples"
         requires: {multiplexing: none}
@@ -193,6 +222,22 @@ stages:
           url: https://github.com/omni-scrna/ambient-py
           commit: add2335
           entrypoint: cellclear
+
+  - id: AMBIENT_M
+    inputs:
+      - rawdata_h5ad
+      - filtered_h5ad
+      - demultiplexed_tsv
+    outputs:
+      - id: ambient_metrics_json
+        path: "{name}_ambient_metrics.json"
+    modules:
+      - id: ambient_metrics
+        name: "Ambient removal metrics (inflation, barnyard, genotype)"
+        software_environment: py_metrics
+        repository:
+          url: https://github.com/omni-scrna/ambient-metrics
+          commit: ed50811
 
 
   # - id: CELLCALL_AMBIENT
