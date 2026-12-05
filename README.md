@@ -89,4 +89,4 @@ ob run benchmark_conda.yaml --unpinned --filter filters/mixed_genotype.yaml -- -
 # detach: Ctrl-b d · reattach: ssh to the same login node, then tmux attach -t ambient
 ```
 
-Raise `mem_mb` / `runtime` in the profile if jobs get killed (`sacct -j <id> --format=JobID,State,MaxRSS,Elapsed`).
+Raise `mem_mb_per_cpu` / `runtime` in the profile if jobs get killed (`sacct -j <id> --format=JobID,State,MaxRSS,Elapsed`).
