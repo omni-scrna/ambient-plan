@@ -106,7 +106,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/ambient-data-download
-          commit: 5c54067
+          commit: ed5c4a5
         parameters:
           - dataset_name: janssen_kidney_2023
             batch_var: pool_id
@@ -167,7 +167,7 @@ stages:
         software_environment: py_vireo
         repository:
           url: https://github.com/omni-scrna/demultiplexing
-          commit: a7990c8
+          commit: a1ec967
           entrypoint: demultiplex_mixed_genotype
         parameters:
           - genotype_mode: known
@@ -237,7 +237,7 @@ stages:
         software_environment: py_metrics
         repository:
           url: https://github.com/omni-scrna/ambient-metrics
-          commit: ed50811
+          commit: c49fbc8
 
 
   # - id: CELLCALL_AMBIENT

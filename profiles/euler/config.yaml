@@ -17,7 +17,7 @@ default-resources:
   # slurm_account: "es_<group>"   # set if your group's shareholder account isn't your default
   runtime: 240                     # minutes
   # Euler refuses --mem ("Requesting memory by node is not supported"):
-  # memory must be asked per CPU. 2 CPUs x 8000 MB = 16 GB per job.
-  mem_mb_per_cpu: 8000
+  # memory must be asked per CPU. 2 CPUs x 16000 MB = 32 GB per job (rep3 download step peaked at 11 GB).
+  mem_mb_per_cpu: 16000
   cpus_per_task: 2                 # the generated rules ask for cores=2
   tmpdir: "/tmp"
