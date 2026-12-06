@@ -271,7 +271,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/demultiplexing
-          commit: 6d04d60
+          commit: 51bfdf4
           entrypoint: concatenate
 
   - id: DOUBLET
