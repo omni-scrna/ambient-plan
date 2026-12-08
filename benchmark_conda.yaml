@@ -101,12 +101,12 @@ stages:
             labels_var: null
             tenx_assay: polyA
       - id: d_mixed_genotype
-        name: "Mixed mouse strain dataset (Janssen et al. 2023)"
+        name: "Mixed-genotype dataset downloads"
         provides: {multiplexing: mixed_genotype}
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/ambient-data-download
-          commit: ed5c4a5
+          commit: 14e4bb3
         parameters:
           - dataset_name: janssen_kidney_2023
             batch_var: pool_id
@@ -167,10 +167,8 @@ stages:
         software_environment: py_vireo
         repository:
           url: https://github.com/omni-scrna/demultiplexing
-          commit: a1ec967
+          commit: 6902805
           entrypoint: demultiplex_mixed_genotype
-        parameters:
-          - genotype_mode: known
       - id: no_demux
         name: "Passthrough for nonmultiplexed samples"
         requires: {multiplexing: none}
@@ -237,7 +235,7 @@ stages:
         software_environment: py_metrics
         repository:
           url: https://github.com/omni-scrna/ambient-metrics
-          commit: c49fbc8
+          commit: 4d9290c
 
 
   # - id: CELLCALL_AMBIENT

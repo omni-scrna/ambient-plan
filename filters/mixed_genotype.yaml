@@ -8,8 +8,10 @@ picks:
     "*": all
   DEMUX:
     dm_mixed_genotype: all
-  AMBIENT:
-    "*": all
+  AMBIENT:            # scAR left out: 5-17 h per pool without a GPU (it stays in the plan)
+    decontx: all
+    no_cleaning: all
+    cellclear: all
   AMBIENT_M:
     "*": all
   CONCAT:
