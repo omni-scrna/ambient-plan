@@ -1,0 +1,13 @@
+# Genotype demultiplexing (vireo on cellsnp-lite AD/DP stored in the raw h5ad)
+name: py_vireo
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - vireosnp=0.5.10
+  - anndata>=0.11
+  - scipy
+  - numpy
+  - pandas
+  - h5py

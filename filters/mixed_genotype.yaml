@@ -1,0 +1,20 @@
+# obfilter: run only the mixed-genotype slice of the plan (for testing).
+#   ob run benchmark_conda.yaml --filter filters/mixed_genotype.yaml
+# A stage left out here is dropped; "*" keeps every module of a stage.
+picks:
+  DATA_RAW:
+    d_mixed_genotype: all
+  CELLCALL:
+    "*": all
+  DEMUX:
+    dm_mixed_genotype: all
+  AMBIENT:            # scAR left out: 5-17 h per pool without a GPU (it stays in the plan)
+    decontx: all
+    no_cleaning: all
+    cellclear: all
+  AMBIENT_M:
+    "*": all
+  CONCAT:
+    "*": all
+  DOUBLET:
+    "*": all
