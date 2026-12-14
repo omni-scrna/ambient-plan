@@ -108,7 +108,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/cell-calling
-          commit: ad3f869
+          commit: a0c57d2
         parameters:
           - method: emptydrops
       - id: emptydrops_cellranger
@@ -116,7 +116,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/cell-calling
-          commit: ad3f869
+          commit: a0c57d2
         parameters:
           - method: emptydrops_cellranger
 
