@@ -108,7 +108,17 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/cell-calling
-          commit: 530427f
+          commit: ad3f869
+        parameters:
+          - method: emptydrops
+      - id: emptydrops_cellranger
+        name: "EmptyDropsCellRanger cell calling (Cell Ranger 3+ algorithm)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/cell-calling
+          commit: ad3f869
+        parameters:
+          - method: emptydrops_cellranger
 
   - id: DEMUX
     inputs:
