@@ -51,7 +51,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/ambient-data-download
-          commit: 70d02db
+          commit: aa14f66
         parameters:
           - dataset_name: hgmm_10x
             batch_var: pool_id
@@ -64,7 +64,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/ambient-data-download
-          commit: 70d02db
+          commit: aa14f66
         parameters:
           - dataset_name: human_pbmcs_hto_10x
             batch_var: pool_id
@@ -77,13 +77,26 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/ambient-data-download
-          commit: 70d02db
+          commit: aa14f66
         parameters:
           - dataset_name: mouse_cell_lines_flex_10x
             batch_var: pool_id
             sample_var: sample_id
             labels_var: cell_line
             tenx_assay: flex
+      - id: d_not_multiplexed
+        name: "Download of non-multiplexed dataset"
+        provides: {multiplexing: none}
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/ambient-data-download
+          commit: aa14f66
+        parameters:
+          - dataset_name: pineda_2024
+            batch_var: sample_id
+            sample_var: sample_id
+            labels_var: null
+            tenx_assay: polyA
             
   - id: CELLCALL
     inputs:
@@ -98,7 +111,17 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/cell-calling
-          commit: f089cab
+          commit: a0c57d2
+        parameters:
+          - method: emptydrops
+      - id: emptydrops_cellranger
+        name: "EmptyDropsCellRanger cell calling (Cell Ranger 3+ algorithm)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/cell-calling
+          commit: a0c57d2
+        parameters:
+          - method: emptydrops_cellranger
 
   - id: QUICKCLUST
     inputs:
@@ -131,7 +154,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/demultiplexing
-          commit: 6d04d60
+          commit: 51bfdf4
           entrypoint: demultiplex_mixed_species
       - id: dm_hto
         name: "HTO demultiplexing"
@@ -139,7 +162,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/demultiplexing
-          commit: 6d04d60
+          commit: 51bfdf4
           entrypoint: demultiplex_hto
       - id: dm_flex
         name: "Flex demultiplexing"
@@ -147,8 +170,16 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/demultiplexing
-          commit: 6d04d60
+          commit: 51bfdf4
           entrypoint: demultiplex_flex
+      - id: no_demux
+        name: "Passthrough for nonmultiplexed samples"
+        requires: {multiplexing: none}
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/demultiplexing
+          commit: 51bfdf4
+          entrypoint: passthrough
 
   - id: AMBIENT
     inputs:
