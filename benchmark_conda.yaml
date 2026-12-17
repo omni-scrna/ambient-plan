@@ -120,6 +120,23 @@ stages:
         parameters:
           - method: emptydrops_cellranger
 
+  - id: QUICKCLUST
+    inputs:
+      - rawdata_h5ad
+      - called_cells_tsv
+    outputs:
+      - id: clusters_tsv
+        path: "{name}_clusters.tsv"
+    modules:
+      - id: scrapper_louvain
+        name: "scrapper graph clustering (HVGs, PCA, SNN, multilevel/Louvain)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/ambient-clustering
+          commit: a95c834
+        parameters:
+          - resolution: ["0.1", "1"]
+
   - id: DEMUX
     inputs:
       - rawdata_h5ad
